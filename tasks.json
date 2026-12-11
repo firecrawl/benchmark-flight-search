@@ -1,0 +1,362 @@
+[
+  {
+    "id": "t01_brooklyn_london",
+    "slice": "vague_natural",
+    "expedia": true,
+    "prompt": "I live in Brooklyn and need to be in London for a Monday morning meeting on Feb 8, 2027. I want to fly out Friday evening Feb 5 and come back Thursday Feb 11. What is the cheapest economy option (nonstop or 1 stop) that doesn't land in London too late on Saturday? Give airport, airline, times, and USD price."
+  },
+  {
+    "id": "t02_sf_nyc_redeye",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "I'm in downtown San Francisco and need to get to Manhattan for a wedding on Saturday Jan 23, 2027, flying out Friday Jan 22 and back Sunday evening Jan 24. Find the cheapest nonstop economy round trip that avoids red-eye flights (no departures after 9pm). Include airports, airline, times, and USD price."
+  },
+  {
+    "id": "t03_la_tokyo_spring",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "Planning a week-long trip from Los Angeles to Tokyo, leaving around March 6, 2027 and returning March 13, 2027 for 1 adult in economy. What's the cheapest nonstop flight across Tokyo's airports? Include airline, airports, times, and USD price."
+  },
+  {
+    "id": "t04_chicago_paris",
+    "slice": "vague_natural",
+    "expedia": true,
+    "prompt": "I need to fly from Chicago to Paris for a work conference from Feb 14 to Feb 20, 2027. Give me the cheapest economy round trip with at most 1 stop and a reasonable total travel time (under 14 hours outbound). Include airline, airports, duration, and USD price."
+  },
+  {
+    "id": "t05_miami_madrid",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "Looking for a direct flight from Miami to Madrid leaving Feb 10, 2027 and returning Feb 18, 2027 for 1 adult in economy. What's the cheapest nonstop option and which airline operates it? Include times and USD price."
+  },
+  {
+    "id": "t06_seattle_austin",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "I'm heading from Seattle to Austin for a long weekend Jan 29 to Feb 1, 2027. Find the cheapest nonstop economy round trip and tell me the airline, departure/arrival times, and total USD price."
+  },
+  {
+    "id": "t07_boston_dublin",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "Need a quick trip from Boston to Dublin leaving Feb 18, 2027 and returning Feb 23, 2027 in economy. What's the cheapest nonstop round trip? Include airline, flight times, and USD price."
+  },
+  {
+    "id": "t08_dc_sf_airports",
+    "slice": "vague_natural",
+    "expedia": true,
+    "prompt": "I live in Washington DC and can fly out of DCA, IAD, or BWI to San Francisco (SFO) on Feb 3, 2027 returning Feb 7, 2027. Which DC-area airport has the cheapest nonstop economy round trip? Compare the cheapest nonstop from each airport that has one, with airline and USD price."
+  },
+  {
+    "id": "t09_dallas_cancun",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "Looking for a sunny getaway from Dallas to Cancun from Feb 12 to Feb 16, 2027 for 1 adult in economy. Find the cheapest nonstop round trip, including which Dallas airport, airline, times, and USD price."
+  },
+  {
+    "id": "t10_atlanta_amsterdam",
+    "slice": "vague_natural",
+    "expedia": false,
+    "prompt": "Need to fly from Atlanta to Amsterdam departing Feb 19, 2027 and returning Feb 26, 2027 in economy. What is the cheapest nonstop option vs the cheapest 1-stop option? Include airlines, durations, and USD prices."
+  },
+  {
+    "id": "t11_jfk_mia_flex5",
+    "slice": "flexible_deals",
+    "expedia": true,
+    "prompt": "Find the cheapest nonstop round-trip economy flight from New York (JFK) to Miami (MIA) for 1 adult, departing any day from Jan 18 to Jan 22, 2027 and returning 4 days later. Give the winning dates, airline, times, USD price, and a table of the cheapest nonstop price for each of the 5 date pairs."
+  },
+  {
+    "id": "t12_bos_warm_3dest",
+    "slice": "flexible_deals",
+    "expedia": true,
+    "prompt": "I want a 4-day warm getaway from Boston (BOS) departing Feb 5, 2027 and returning Feb 9, 2027. Compare the cheapest nonstop economy round trips to Miami (MIA), Cancun (CUN), and San Juan (SJU), and tell me which destination is cheapest with airline and USD price."
+  },
+  {
+    "id": "t13_lax_hawaii_3isl",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "Comparing Hawaii islands from Los Angeles (LAX) for Feb 11 to Feb 17, 2027 (1 adult, economy, nonstop only). Compare the cheapest nonstop round trip to Honolulu (HNL), Maui (OGG), and Kauai (LIH), and pick the cheapest."
+  },
+  {
+    "id": "t14_ord_den_flex4",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "I want to ski in Colorado from Chicago (ORD) to Denver (DEN) for a 3-night trip, departing either Jan 21, Jan 22, Jan 23, or Jan 24, 2027 (returning 3 days later). Find the cheapest nonstop economy round trip across those 4 departure dates and list each date pair's cheapest nonstop USD price."
+  },
+  {
+    "id": "t15_sfo_mexico_3dest",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "Looking for a quick beach trip from San Francisco (SFO) departing Feb 18, 2027 and returning Feb 22, 2027 (nonstop economy, 1 adult). Compare Cabo (SJD), Puerto Vallarta (PVR), and Cancun (CUN) and report the cheapest nonstop option for each."
+  },
+  {
+    "id": "t16_nyc_europe_3dest",
+    "slice": "flexible_deals",
+    "expedia": true,
+    "prompt": "I want a 6-day European trip from JFK departing Feb 12, 2027 and returning Feb 18, 2027 (1 adult, economy, nonstop only). Compare the cheapest nonstop round trips to London (LHR), Paris (CDG), and Lisbon (LIS), and say which city is cheapest."
+  },
+  {
+    "id": "t17_aus_flex_la",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop round-trip economy flight from Austin (AUS) to Los Angeles (LAX) for a 4-day trip departing any day between Jan 25 and Jan 28, 2027 (returning 4 days later). Give the cheapest option for each of the 4 date pairs and the overall winner."
+  },
+  {
+    "id": "t18_sea_vegas_flex4",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "Cheapest nonstop round-trip economy flight from Seattle (SEA) to Las Vegas (LAS) for a 3-night trip departing Jan 28, Jan 29, Jan 30, or Jan 31, 2027 (returning 3 days later). Show the cheapest nonstop USD fare for each date pair and the winner."
+  },
+  {
+    "id": "t19_mia_carib_3dest",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "From Miami (MIA) departing Feb 19, 2027 and returning Feb 23, 2027 (1 adult, economy, nonstop), compare the cheapest round trips to Nassau (NAS), Montego Bay (MBJ), and Punta Cana (PUJ). Which is cheapest?"
+  },
+  {
+    "id": "t20_ewr_florida_3dest",
+    "slice": "flexible_deals",
+    "expedia": false,
+    "prompt": "From Newark (EWR) departing Jan 29, 2027 and returning Feb 2, 2027 (1 adult, economy, nonstop), compare the cheapest round trips to Orlando (MCO), Tampa (TPA), and Fort Lauderdale (FLL). Report each and the winner."
+  },
+  {
+    "id": "t21_family4_ord_mco",
+    "slice": "family_bags",
+    "expedia": true,
+    "prompt": "Family of 4 (2 adults, 2 kids) flying from Chicago (ORD) to Orlando (MCO) for Presidents' Day weekend, Feb 12 to Feb 16, 2027. Find the cheapest nonstop economy round trip with no departures after 8pm. Report total USD price for all 4 passengers, airline, and times."
+  },
+  {
+    "id": "t22_sfo_ord_bags",
+    "slice": "family_bags",
+    "expedia": true,
+    "prompt": "Find the cheapest nonstop round-trip economy flight from San Francisco (SFO) to Chicago (ORD) departing Jan 20, 2027 and returning Jan 24, 2027 for 1 adult on United/Star Alliance, including 1 carry-on bag and 1 checked bag. Give the airline, times, and bag-inclusive USD price."
+  },
+  {
+    "id": "t23_jfk_lax_bags",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop round-trip economy flight from JFK to LAX departing Jan 26, 2027 and returning Jan 30, 2027 for 1 adult with 1 carry-on bag and 1 checked bag included. Report the airline, times, and bag-inclusive total USD price."
+  },
+  {
+    "id": "t24_family3_lax_hnl",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "2 adults and 1 child flying nonstop economy from Los Angeles (LAX) to Honolulu (HNL), Feb 13 to Feb 19, 2027. What's the cheapest nonstop round trip total for all 3 passengers? Include airline and flight times."
+  },
+  {
+    "id": "t25_bos_den_bags",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "Ski trip for 1 adult from Boston (BOS) to Denver (DEN), Jan 29 to Feb 2, 2027, nonstop economy, with 1 carry-on and 1 checked bag included. Give the cheapest bag-inclusive USD fare, airline, and times."
+  },
+  {
+    "id": "t26_couple_jfk_cdg",
+    "slice": "family_bags",
+    "expedia": true,
+    "prompt": "2 adults flying from JFK to Paris (CDG) departing Feb 11, 2027 and returning Feb 17, 2027, nonstop economy. What is the cheapest total round-trip USD price for both adults together? Include airline and times."
+  },
+  {
+    "id": "t27_family4_ewr_cun",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "Family of 4 (2 adults, 2 children) flying from Newark (EWR) to Cancun (CUN) departing Feb 14, 2027 and returning Feb 20, 2027, nonstop economy. Report the cheapest total USD fare for all 4 travelers, airline, and times."
+  },
+  {
+    "id": "t28_sea_phx_bags",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "1 adult flying nonstop economy from Seattle (SEA) to Phoenix (PHX) departing Jan 22, 2027 and returning Jan 25, 2027 with 1 carry-on and 1 checked bag included. Report the cheapest bag-inclusive USD price, airline, and times."
+  },
+  {
+    "id": "t29_atl_las_bags",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "1 adult flying nonstop economy from Atlanta (ATL) to Las Vegas (LAS) departing Feb 4, 2027 and returning Feb 7, 2027 with 1 carry-on and 1 checked bag included. Report the cheapest bag-inclusive USD price, airline, and times."
+  },
+  {
+    "id": "t30_group5_mia_nyc",
+    "slice": "family_bags",
+    "expedia": false,
+    "prompt": "Group of 5 adults flying nonstop economy from Miami (MIA) to New York (JFK) departing Feb 6, 2027 and returning Feb 9, 2027. What is the cheapest total round-trip USD price for all 5 adults, with airline and times?"
+  },
+  {
+    "id": "t31_star_sea_fra_no_ord",
+    "slice": "loyalty_constraints",
+    "expedia": true,
+    "prompt": "I'm chasing Star Alliance status and refuse to connect through Chicago O'Hare (ORD). Find the cheapest round-trip economy flight from Seattle (SEA) to Frankfurt (FRA) departing Feb 8, 2027 and returning Feb 15, 2027 on Star Alliance (max 1 stop, no ORD layover). Give airline, routing, duration, and USD price."
+  },
+  {
+    "id": "t32_oneworld_jfk_lhr_biz",
+    "slice": "loyalty_constraints",
+    "expedia": true,
+    "prompt": "Find the cheapest nonstop Business Class round trip on a OneWorld airline (e.g., American or British Airways) from JFK to London Heathrow (LHR), departing Feb 10, 2027 and returning Feb 15, 2027 for 1 adult. Include airline, times, and USD price."
+  },
+  {
+    "id": "t33_skyteam_atl_cdg_pe",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop Premium Economy round trip on a SkyTeam airline (Delta or Air France) from Atlanta (ATL) to Paris (CDG), departing Feb 12, 2027 and returning Feb 18, 2027 for 1 adult. Include airline, times, and USD price."
+  },
+  {
+    "id": "t34_alaska_cash_vs_pts",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "I want to fly Alaska Airlines one-way from Seattle (SEA) to Anchorage (ANC) on Feb 10, 2027 (nonstop economy). Compare the cheapest cash price in USD vs the cheapest Alaska Atmos Rewards points price, and calculate the cents-per-point value."
+  },
+  {
+    "id": "t35_star_sfo_tyo_pe",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop Premium Economy round trip on a Star Alliance carrier (United or ANA) from San Francisco (SFO) to Tokyo (HND or NRT), departing Feb 15, 2027 and returning Feb 23, 2027. Include airline, airport, times, and USD price."
+  },
+  {
+    "id": "t36_delta_only_msp_lax",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop Delta Air Lines round-trip economy flight from Minneapolis (MSP) to Los Angeles (LAX), departing Jan 28, 2027 and returning Feb 1, 2027, with 1 carry-on and 1 checked bag included. Report times and bag-inclusive USD price."
+  },
+  {
+    "id": "t37_oneworld_lax_syd_no_sfo",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "Find the cheapest OneWorld economy round trip from Los Angeles (LAX) to Sydney (SYD) departing Feb 16, 2027 and returning Feb 25, 2027, nonstop or 1 stop (no connections in SFO). Include airline, routing, duration, and USD price."
+  },
+  {
+    "id": "t38_skyteam_dtw_ams_biz",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "Find the cheapest nonstop Business Class round trip on a SkyTeam airline from Detroit (DTW) to Amsterdam (AMS), departing Feb 11, 2027 and returning Feb 17, 2027. Include airline, times, and USD price."
+  },
+  {
+    "id": "t39_alaska_sea_sfo_cal",
+    "slice": "loyalty_constraints",
+    "expedia": false,
+    "prompt": "On Alaska Airlines, what is the cheapest nonstop one-way cash fare from Seattle (SEA) to San Francisco (SFO) during the week of Feb 8 to Feb 14, 2027? Report the cheapest day, flight times, and USD price."
+  },
+  {
+    "id": "t40_star_iad_zurich",
+    "slice": "loyalty_constraints",
+    "expedia": true,
+    "prompt": "Find the cheapest Star Alliance economy round trip from Washington Dulles (IAD) to Zurich (ZRH) departing Feb 13, 2027 and returning Feb 20, 2027 (nonstop preferred, or max 1 stop). Include airline, stops, duration, and USD price."
+  },
+  {
+    "id": "t41_bundle_sfo_nyc_1200",
+    "slice": "trip_bundles",
+    "expedia": true,
+    "prompt": "I have a $1,200 total budget for a 3-night trip from San Francisco (SFO) to New York (JFK/EWR/LGA), Jan 29 to Feb 1, 2027 (1 adult): nonstop round-trip economy flight plus a 3-night hotel or Airbnb in Manhattan. Find a real live flight + stay combo that fits under $1,200 total with itemized USD prices."
+  },
+  {
+    "id": "t42_bundle_ord_mia_1000",
+    "slice": "trip_bundles",
+    "expedia": true,
+    "prompt": "Plan a 3-night warm escape from Chicago (ORD) to Miami (MIA), Feb 5 to Feb 8, 2027 (1 adult): cheapest nonstop economy flight plus a well-rated (4+ stars / 8+ rating) hotel or stay near Miami Beach, trying to stay under $1,000 total. Give live itemized USD prices for both."
+  },
+  {
+    "id": "t43_bundle_lax_las_600",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "2-night weekend in Las Vegas from Los Angeles (LAX), Feb 6 to Feb 8, 2027 (1 adult): cheapest nonstop economy flight plus a 2-night hotel near the Las Vegas Strip under $600 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t44_bundle_jfk_cun_1300",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "4-night beach trip from JFK to Cancun (CUN), Feb 11 to Feb 15, 2027 (1 adult): cheapest nonstop economy flight plus a 4-night hotel or stay in Cancun under $1,300 total. Provide live itemized USD prices."
+  },
+  {
+    "id": "t45_bundle_sea_den_900",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "3-night trip from Seattle (SEA) to Denver (DEN), Jan 28 to Jan 31, 2027 (1 adult): cheapest nonstop economy flight plus a 3-night downtown Denver hotel or Airbnb under $900 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t46_bundle_bos_chi_800",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "2-night trip from Boston (BOS) to Chicago (ORD), Feb 12 to Feb 14, 2027 (1 adult): cheapest nonstop economy flight plus a 2-night hotel in downtown Chicago under $800 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t47_bundle_dfw_aus_or_nas",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "3-night trip from Dallas (DFW) to Nashville (BNA), Feb 5 to Feb 8, 2027 (1 adult): cheapest nonstop economy flight plus a 3-night stay in Nashville under $850 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t48_bundle_atl_msy_750",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "2-night weekend from Atlanta (ATL) to New Orleans (MSY), Jan 30 to Feb 1, 2027 (1 adult): cheapest nonstop economy flight plus a 2-night hotel near the French Quarter under $750 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t49_bundle_sfo_san_700",
+    "slice": "trip_bundles",
+    "expedia": true,
+    "prompt": "2-night weekend from San Francisco (SFO) to San Diego (SAN), Feb 6 to Feb 8, 2027 (1 adult): cheapest nonstop economy flight plus a 2-night hotel near Gaslamp or downtown San Diego under $700 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t50_bundle_jfk_lon_1800",
+    "slice": "trip_bundles",
+    "expedia": false,
+    "prompt": "4-night trip from JFK to London (LHR/LGW), Feb 12 to Feb 16, 2027 (1 adult): cheapest nonstop economy flight plus a 4-night hotel in central London under $1,800 total. Give live itemized USD prices."
+  },
+  {
+    "id": "t51_multi_nyc_london",
+    "slice": "edge_cases",
+    "expedia": true,
+    "prompt": "Compare the cheapest round-trip economy flights (max 1 stop) from the New York area (JFK, EWR, and LGA) to London (LHR or LGW) departing Feb 5, 2027 and returning Feb 12, 2027 for 1 adult. Report the cheapest option from each of JFK, EWR, and LGA with airline, stops, duration, and USD price."
+  },
+  {
+    "id": "t52_no_nonstop_aus_lis",
+    "slice": "edge_cases",
+    "expedia": true,
+    "prompt": "Is there a nonstop flight from Austin (AUS) to Lisbon (LIS) departing Feb 10, 2027 and returning Feb 17, 2027? If not, state clearly that no nonstop exists and find the fastest and the cheapest 1-stop economy round trips with airlines, durations, and USD prices."
+  },
+  {
+    "id": "t53_no_nonstop_den_bkk",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "Check if there is a nonstop flight from Denver (DEN) to Bangkok (BKK) departing Feb 14, 2027 and returning Feb 24, 2027. If none exists, report the cheapest 1-stop (or fewest-stop) economy round trip with airline, stops, duration, and USD price."
+  },
+  {
+    "id": "t54_bay_area_tokyo",
+    "slice": "edge_cases",
+    "expedia": true,
+    "prompt": "Compare round-trip economy flights (max 1 stop) from Bay Area airports (SFO, OAK, SJC) to Tokyo (HND or NRT) departing Feb 12, 2027 and returning Feb 20, 2027 for 1 adult. Report the cheapest option from each Bay Area airport and the overall cheapest."
+  },
+  {
+    "id": "t55_no_nonstop_phx_fco",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "Is there a nonstop flight from Phoenix (PHX) to Rome (FCO) departing Feb 9, 2027 and returning Feb 16, 2027? If not, confirm there is no nonstop and give the cheapest 1-stop economy round trip with airline, layover airport, duration, and USD price."
+  },
+  {
+    "id": "t56_socal_nyc_airports",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "Compare nonstop economy round trips from Southern California (LAX, SNA, BUR, ONT) to New York (JFK or EWR) departing Feb 4, 2027 and returning Feb 8, 2027. State which SoCal airports actually have nonstops and the cheapest nonstop USD price from each."
+  },
+  {
+    "id": "t57_advisory_mia_bog",
+    "slice": "edge_cases",
+    "expedia": true,
+    "prompt": "I'm thinking of flying from Miami (MIA) to Bogota (BOG) Feb 12 to Feb 16, 2027 (nonstop economy, 1 adult). Give me both the cheapest nonstop round-trip flight (airline, times, USD price) AND the current U.S. State Department travel advisory level for Colombia."
+  },
+  {
+    "id": "t58_advisory_lax_mex",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "I'm planning a trip from Los Angeles (LAX) to Mexico City (MEX) Feb 13 to Feb 18, 2027 (nonstop economy, 1 adult). Give me the cheapest nonstop round trip (airline, times, USD price) AND the current U.S. State Department travel advisory level for Mexico City."
+  },
+  {
+    "id": "t59_no_nonstop_slc_nrt",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "Check whether there is a nonstop flight from Salt Lake City (SLC) to Tokyo (HND or NRT) departing Feb 11, 2027 and returning Feb 19, 2027. If not, confirm no nonstop exists and report the cheapest 1-stop economy round trip with airline, duration, and USD price."
+  },
+  {
+    "id": "t60_chicago_london_both",
+    "slice": "edge_cases",
+    "expedia": false,
+    "prompt": "Compare Chicago O'Hare (ORD) and Midway (MDW) to London (LHR or LGW), departing Feb 10, 2027 and returning Feb 17, 2027 (economy, max 1 stop). State which Chicago airport(s) have nonstops, the cheapest option from each airport, and the overall winner."
+  }
+]
