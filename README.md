@@ -1,61 +1,75 @@
-# benchmark-flight-search
+# Flight Search Benchmark: Firecrawl Alexandria vs. Chrome Browser Agent
 
-Standalone 60-task flight search benchmark comparing an AI agent using [Firecrawl Alexandria](https://alexandria.firecrawl.dev) against real local Chrome sessions on Google Flights and Expedia.
+Reproducible 60-task benchmark comparing **Firecrawl Alexandria** (structured live travel data APIs) against a **real Chrome browser agent over CDP** starting on Google Flights, both driven by `claude-sonnet-5-5` with Anthropic prompt caching enabled and executed back-to-back from a US IP (`US/NY/New York`, USD, `en-US`, alternating arm order per task).
 
-- **Web page:** [alexandria.firecrawl.dev/benchmarks/flight-search](https://alexandria.firecrawl.dev/benchmarks/flight-search)
-- **Run date:** December 10, 2026
-- **Model:** `claude-sonnet-5-5` (identical across all arms)
-- **Dataset:** 60 real-world travel prompts (`tasks.json`, `prompts.csv`), 139 runs (`results/run_60.jsonl`)
+Every answer from both arms is graded **blind** (arm metadata stripped, randomized order) by an independent cross-provider judge (`gpt-5.4`) against all explicit prompt constraints.
 
-## Results
+## Headline Results (60 Tasks, 120 Runs, 2026-12-14)
 
-| Arm | Tasks | Completed | Median wall time | Mean wall time | Est. human p50 | Paired speedup vs human | Avg cost / task |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Firecrawl Alexandria** | 60 | 60/60 (100%) | **15.0s** | 17.4s | 15.0s (actual) | 1.0x | **~$0.09 all-in** ($0.07 LLM + 20.1 cr) |
-| **Google Flights (local Chrome)** | 60 | 57/60 (95%) | 52.8s | 62.8s | 68.8s | **4.3x** (5.5x mean) | $0.73+ (LLM only, excl. infra) |
-| **Expedia (local Chrome)** | 19 (subset) | 17/19 (89%) | 60.5s | 68.6s | 65.8s | **4.9x** (4.9x mean) | $0.57+ (LLM only, excl. infra) |
+| Metric | Firecrawl Alexandria | Chrome (Google Flights) | Paired Comparison (n = 48) |
+| --- | ---: | ---: | ---: |
+| **Completed (non-empty)** | 60 / 60 (100.0%) | 48 / 60 (80.0%) | 0 harness crashes; 12 Chrome max-turn failures |
+| **Blind GPT-5.4 strict `pass`** | 22 / 60 (36.7%) | 16 / 60 (26.7%) | +10.0 pp strict constraint accuracy |
+| **Blind GPT-5.4 `pass` + `partial`** | 60 / 60 (100.0%) | 48 / 60 (80.0%) | 0 failed Alexandria runs |
+| **Median wall time (completed)** | **15.05s** (95% CI 14.1–17.1s) | **61.58s** (95% CI 41.1–83.2s) | **3.65x faster** (95% CI 2.83x–4.54x) |
+| **Median wall time (both-PASS, n = 11)** | — | — | **6.74x faster** (95% CI 2.39x–8.07x) |
+| **Median LLM cost (cached)** | **$0.055** (95% CI $0.042–$0.066) | **$0.231** (95% CI $0.122–$0.352) | **3.25x cheaper** (LLM only) |
+| **Median all-in cost (Standard annual)** | **$0.075** ($0.055 LLM + 20 cr) | **$0.231** (LLM only) | **2.46x cheaper** (95% CI 1.79x–3.23x) |
+| **Median all-in cost (Hobby plan)** | **$0.177** ($0.055 LLM + 20 cr) | **$0.231** (LLM only) | 1.3x cheaper on Hobby |
 
-### By category (10 prompts each)
+- **Price agreement on pure-flight tasks:** 36 / 38 completed pure-flight pairs (94.7%) matched within $25 (39 / 48 = 81.2% including hotel+flight bundles, where Booking.com and Google Hotels carry different hotel inventory).
+- **Zero BRL / non-US currency leaks** across all 120 runs.
+- **Excluded OTAs:** Expedia and Skyscanner served bot challenges (`"Show us your human side..."` / PerimeterX) immediately on fresh datacenter profiles. `runner.py` still supports `--arm browser_expedia` for users running from a US residential IP.
 
-| Category | Alexandria p50 | Google Flights est. human p50 | Speedup vs human | Expedia est. human p50 (subset) |
-| --- | ---: | ---: | ---: | ---: |
-| `family_bags` | 13.6s (10/10) | 114.0s (Chrome 91.7s, 9/10) | **8.4x** | 73.0s (2/3) |
-| `flexible_deals` | 10.8s (10/10) | 66.8s (Chrome 47.2s, 10/10) | **6.2x** | 59.7s (3/3) |
-| `loyalty_constraints` | 13.5s (10/10) | 66.1s (Chrome 48.3s, 10/10) | **4.9x** | 63.5s (3/3) |
-| `vague_natural` | 13.6s (10/10) | 50.1s (Chrome 35.3s, 10/10) | **3.7x** | 58.8s (3/3) |
-| `trip_bundles` | 21.7s (10/10) | 71.8s (Chrome 64.3s, 10/10) | **3.3x** | 65.8s (3/3) |
-| `edge_cases` | 17.0s (10/10) | 55.9s (Chrome 39.3s, 8/10) | **3.3x** | 98.9s (3/4) |
+## Category Breakdown (Paired Medians on Completed Pairs)
 
-## Verify stored results
+| Category | Completed Pairs | Alexandria Median | Chrome Median | Paired Speedup | Strict Pass (Alex / Chrome) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Family & Bags (`family_bags`) | 6 / 10 | 15.3s | 112.2s | **6.88x** | 4 / 10 vs 3 / 10 |
+| Loyalty & Constraints (`loyalty_constraints`) | 8 / 10 | 14.3s | 80.6s | **4.96x** | 6 / 10 vs 4 / 10 |
+| Trip Bundles (`trip_bundles`) | 10 / 10 | 18.5s | 73.3s | **3.79x** | 0 / 10 vs 0 / 10 |
+| Flexible Deals (`flexible_deals`) | 9 / 10 | 12.0s | 41.0s | **2.92x** | 3 / 10 vs 4 / 10 |
+| Natural Language (`vague_natural`) | 9 / 10 | 14.1s | 36.6s | **2.60x** | 5 / 10 vs 4 / 10 |
+| Edge Cases (`edge_cases`) | 6 / 10 | 15.4s | 24.9s | **1.67x** | 4 / 10 vs 1 / 10 |
 
-No API keys required:
+## Repository Layout
+
+- `tasks.json` — All 60 prompts across 6 categories (10 tasks each).
+- `prompts.csv` — Flat CSV export of all 60 prompts.
+- `runner.py` — Complete reproducible harness for both arms (`alexandria`, `browser_google_flights`, and optional `browser_expedia`), including exact system prompts, tool schemas, Anthropic prompt caching, Chrome CDP control, and ffmpeg screencast recording.
+- `grade.py` — Blind cross-provider constraint grader (`gpt-5.4`).
+- `verify.py` — Zero-dependency script that verifies provenance, timestamps, US geolocation, zero BRL leaks, and reproduces every table and 95% bootstrap CI above.
+- `results/run_60.jsonl` — All 120 timestamped run rows with full token counts, cache hits, tool/action counts, and raw answers.
+- `results/grades.jsonl` — All 120 blind `gpt-5.4` constraint verdicts and rationales.
+- `videos/` — 3 real-time Chrome CDP screencasts from both-PASS, exact-dollar-matching runs (`t16_nyc_europe_3dest`, `t29_atl_las_bags`, `t31_star_sea_fra_no_ord`).
+- `MANIFEST.sha256` — SHA-256 checksums for every repository artifact.
+
+## Verify Stored Results (No API Keys Required)
 
 ```bash
 python3 verify.py
+sha256sum -c MANIFEST.sha256
 ```
 
-`verify.py` cross-checks every row in `prompts.csv` against `results/run_60.jsonl` and reproduces every table above.
+## Re-run the Benchmark
 
-## Re-run the benchmark
-
-Requires Python 3.11+, Google Chrome, `ffmpeg` (for video capture), `ANTHROPIC_API_KEY`, and `FIRECRAWL_API_KEY`:
+Requires Python 3.11+, Google Chrome / Chromium, `ffmpeg` (only if `--record-videos` is passed), `ANTHROPIC_API_KEY`, `FIRECRAWL_API_KEY`, and `OPENAI_API_KEY` (for `grade.py`).
 
 ```bash
-uv sync
-uv run python runner.py --tasks-file tasks.json --out results/rerun.jsonl --workers 3
+uv pip install anthropic httpx playwright openai
+python3 runner.py --arm all --workers 4 --record-videos
+python3 grade.py
+python3 verify.py
 ```
 
-## Method and caveats
+## Methodology Notes & Limitations
 
-- **Local Chrome over CDP:** Browser arms run in isolated local Chrome profiles over a residential IP, starting already loaded on Google Flights (USD, English) or Expedia so browser startup time is excluded. Zero CAPTCHAs occurred across all 79 browser runs. Skyscanner triggered PerimeterX immediately on a fresh profile in pre-run testing and was omitted.
-- **Organic tool selection:** The Alexandria arm had general Firecrawl web search available alongside Alexandria travel tools and selected Alexandria on 60/60 prompts without prompt hints.
-- **Human time model:** `est_human_s = exec_s + 5 * navigations + 2 * ui_actions + 12`, summing measured browser page-load and action time with conservative reading and clicking cadence. These are estimates derived from recorded Chrome sessions, not timed human trials.
-- **Cost basis:** Alexandria averaged $0.07/task in LLM tokens ($0.06 median) plus 20.1 Firecrawl credits (~$0.017 on Standard annual at $83/100K, ~$0.020 on Standard monthly at $99/100K, or $0.06 to $0.08 on Hobby 5K). Browser totals reflect LLM tokens only and exclude cloud browser and residential proxy hosting.
-- **Inventory scope:** Alexandria's multi-carrier flight provider (`flights-google-com`) queries Google Flights directly, so this benchmark measures workflow speed, completion, and cost rather than broader flight inventory than Google Flights. Live fares change continuously and have no static ground truth.
+- Both arms run the same model (`claude-sonnet-5-5`) with Anthropic ephemeral prompt caching enabled on system prompts, tool definitions, and conversation prefixes.
+- Tasks run back-to-back across arms in alternating order (even tasks run Alexandria first; odd tasks run Chrome first) to minimize fare drift.
+- Alexandria uses parallel structured tool calls (`ThreadPoolExecutor(max_workers=6)`) across `flights-google-com` (`limit=20`), `alaskaair-com`, `booking-com`, `airbnb-com`, `travel-state-gov`, and Firecrawl `web_search`. The Chrome arm controls a single browser tab via DOM snapshots + screenshots (no parallel browser tabs).
+- Both arms receive high `partial` rates under strict `gpt-5.4` grading (especially on `trip_bundles`, 0/10 strict pass for both arms) primarily because Google Flights outbound search screens show round-trip "from" prices before return-leg selection, and hotel listings often omit final taxes/fees until checkout.
+- No human timing trial was conducted; all headline speedups are measured agent-vs-agent wall times.
 
-## Sample recordings
+## License
 
-Three real-time Chrome DevTools Protocol screencasts are included in `videos/`:
-- `videos/nyc-europe-3dest.mp4` (`t16_nyc_europe_3dest`: Alexandria 9.2s vs 121s Chrome / 133s est. human)
-- `videos/sfo-ord-bags.mp4` (`t22_sfo_ord_bags`: Alexandria 11.1s vs 118s Chrome / 154s est. human)
-- `videos/sfo-nyc-bundle.mp4` (`t41_bundle_sfo_nyc_1200`: Alexandria 21.6s vs 71s Chrome / 87s est. human)
+MIT
